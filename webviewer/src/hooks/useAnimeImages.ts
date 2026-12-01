@@ -5,7 +5,7 @@ const useAnimeImages = (): AllImages => {
   const { allImages }: ImageQueryResponse = useStaticQuery(graphql`
     query {
       allImages: allFile(
-        sort: { order: ASC, fields: relativeDirectory }
+        sort: { relativeDirectory: ASC }
         filter: { sourceInstanceName: { eq: "images" } }
       ) {
         edges {
@@ -14,10 +14,11 @@ const useAnimeImages = (): AllImages => {
             base
             id
             relativeDirectory
+            publicURL
             childImageSharp {
               gatsbyImageData(
                 width: 800
-                placeholder: TRACED_SVG
+                placeholder: DOMINANT_COLOR
                 formats: [AUTO, PNG, AVIF]
               )
               original {

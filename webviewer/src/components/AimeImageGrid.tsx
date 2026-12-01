@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
-import Lightbox from 'react-image-lightbox';
+import Lightbox from 'yet-another-react-lightbox';
+import 'yet-another-react-lightbox/styles.css';
 
 import AnimeImage from './AnimeImage';
 import { ImagesContext } from './Layout';
@@ -16,40 +17,25 @@ const AnimeImageGrid: React.FC = () => {
           images.edges.map(({ node }, index) => (
             <AnimeImage
               image={node}
-              key={node.name}
+              key={node.id}
               onClick={() => {
                 setPhotoIndex(index);
-                //setIsOpen(true);
+                setIsOpen(true);
               }}
             />
           ))}
       </div>
 
-      {isOpen && images && (
+      {isOpen && images && images.edges.length > 0 && (
         <Lightbox
-          reactModalStyle={{ display: 'flex', backgroundColor: '' }}
-          enableZoom={true}
-          mainSrc={
-            images.edges[photoIndex].node.childImageSharp.original.src && ''
-          }
-          nextSrc={
-            images.edges[Math.min(photoIndex + 1, images.edges.length - 1)].node
-              .childImageSharp.original.src && ''
-          }
-          prevSrc={
-            images.edges[Math.max(photoIndex - 1, 0)].node.childImageSharp
-              .original.src && ''
-          }
-          onCloseRequest={() => setIsOpen(false)}
-          onMovePrevRequest={() => {
-            if (images) {
-              setPhotoIndex((photoIndex - 1) % images.edges.length);
-            }
-          }}
-          onMoveNextRequest={() => {
-            if (images) {
-              setPhotoIndex((photoIndex + 1) % images.edges.length);
-            }
+          open={isOpen}
+          close={() => setIsOpen(false)}
+          index={photoIndex}
+          slides={images.edges.map(({ node }) => ({
+            src: node.childImageSharp?.original.src ?? node.publicURL,
+          }))}
+          on={{
+            view: ({ index }) => setPhotoIndex(index),
           }}
         />
       )}

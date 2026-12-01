@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
+import React from 'react';
+import { GatsbyImage } from 'gatsby-plugin-image';
 import { ImageFile } from '../types';
 
 interface AnimeImageProps {
-  image: any;
+  image: ImageFile;
   onClick: () => void;
 }
 
 const AnimeImage: React.FC<AnimeImageProps> = ({ image, onClick }) => {
-  const pic = getImage(image);
   return (
     <div
       key={image.id}
@@ -35,17 +33,24 @@ const AnimeImage: React.FC<AnimeImageProps> = ({ image, onClick }) => {
       >
         <span className="text-transparent group-hover:text-white transition-color duration-700 tracking-wide text-md capitalize">
           <span className="mr-1">Filename: </span>
-          <span className="break-all">{image.name.replace(/_/g, ' ')}</span>
+          <span className="break-all">{image.base.replace(/_/g, ' ')}</span>
         </span>
       </div>
-      <GatsbyImage
-        className="h-full"
-        image={pic}
-        alt={image.name}
-        title={image.name}
-        height={'100%'}
-        width={'100%'}
-      />
+      {image.childImageSharp ? (
+        <GatsbyImage
+          className="h-full"
+          image={image.childImageSharp.gatsbyImageData}
+          alt={image.name}
+          title={image.name}
+        />
+      ) : (
+        <img
+          className="h-full w-full object-contain"
+          src={image.publicURL}
+          alt={image.name}
+          title={image.name}
+        />
+      )}
     </div>
   );
 };
