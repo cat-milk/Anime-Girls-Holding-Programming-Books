@@ -16,7 +16,7 @@ const AnimeImageGrid: React.FC = () => {
           images.edges.map(({ node }, index) => (
             <AnimeImage
               image={node}
-              key={node.name}
+              key={node.id}
               onClick={() => {
                 setPhotoIndex(index);
                 //setIsOpen(true);

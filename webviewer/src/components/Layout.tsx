@@ -13,7 +13,9 @@ export const ImagesContext = createContext<AllImages | undefined>(undefined);
 const Layout: React.FC = ({ children }) => {
   const directories = useDirectories();
   const allImages = useAnimeImages();
-  const [selectedDir, setSelectedDir] = useState('');
+  const [selectedDir, setSelectedDir] = useState(
+    directories.allDirectory.edges[0]?.node.relativePath ?? ''
+  );
 
   const images = useMemo(() => {
     const desu: typeof allImages = {
