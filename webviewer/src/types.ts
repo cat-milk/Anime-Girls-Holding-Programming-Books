@@ -16,12 +16,13 @@ export interface ImageFile {
   name: string;
   relativeDirectory: string;
   base: string;
-  childImageSharp: {
+  publicURL: string;
+  childImageSharp?: {
     gatsbyImageData: IGatsbyImageData;
     original: {
       src: string;
     };
-  };
+  } | null;
 }
 
 export interface AllImages {

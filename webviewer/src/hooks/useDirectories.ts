@@ -1,5 +1,5 @@
 import { useStaticQuery, graphql } from 'gatsby';
-import { Directories, ImageFiles } from '../types';
+import { Directories } from '../types';
 
 export const useDirectories = (): Directories => {
   const data: Directories = useStaticQuery(graphql`
