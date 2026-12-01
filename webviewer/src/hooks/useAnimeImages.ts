@@ -17,7 +17,7 @@ const useAnimeImages = (): AllImages => {
             childImageSharp {
               gatsbyImageData(
                 width: 800
-                placeholder: TRACED_SVG
+                placeholder: DOMINANT_COLOR
                 formats: [AUTO, PNG, AVIF]
               )
               original {
