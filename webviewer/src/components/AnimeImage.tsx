@@ -35,7 +35,7 @@ const AnimeImage: React.FC<AnimeImageProps> = ({ image, onClick }) => {
       >
         <span className="text-transparent group-hover:text-white transition-color duration-700 tracking-wide text-md capitalize">
           <span className="mr-1">Filename: </span>
-          <span className="break-all">{image.name.replace(/_/g, ' ')}</span>
+          <span className="break-all">{image.base.replace(/_/g, ' ')}</span>
         </span>
       </div>
       <GatsbyImage

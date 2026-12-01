@@ -12,6 +12,7 @@ export interface Directories {
 }
 
 export interface ImageFile {
+  id: string;
   name: string;
   relativeDirectory: string;
   base: string;
